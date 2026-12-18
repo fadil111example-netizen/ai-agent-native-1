@@ -217,7 +217,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val sid = st.currentSessionId ?: container.sessions.createSession(makeTitle(displayText), provider.id, model).also { s ->
                 _state.update { it.copy(currentSessionId = s.id, messages = emptyList()) }
-            }
+            }.id
             // Simpan pesan pengguna
             val images = JSONArray()
             val names = JSONArray()

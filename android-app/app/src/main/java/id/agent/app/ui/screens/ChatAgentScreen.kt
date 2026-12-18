@@ -178,9 +178,11 @@ fun ChatAgentScreen(vm: AppViewModel) {
                             Icon(Icons.Rounded.AddComment, "Sesi baru", tint = MaterialTheme.colorScheme.onSurface)
                         }
                         IconButton(onClick = { showSessions = true }) {
-                            Icon(Icons.Rounded.History, "Riwayat sesi", tint = MaterialTheme.colorScheme.onSurface)
-                            if (st.sessions.isNotEmpty()) {
-                                Box(Modifier.size(7.dp).clip(CircleShape).background(p.accentSecond).align(Alignment.TopEnd))
+                            Box {
+                                Icon(Icons.Rounded.History, "Riwayat sesi", tint = MaterialTheme.colorScheme.onSurface)
+                                if (st.sessions.isNotEmpty()) {
+                                    Box(Modifier.size(7.dp).clip(CircleShape).background(p.accentSecond).align(Alignment.TopEnd))
+                                }
                             }
                         }
                         IconButton(onClick = { pathError = null; pathInput = ""; showPathDialog = true }) {
@@ -290,12 +292,12 @@ fun ChatAgentScreen(vm: AppViewModel) {
                             DropdownMenuItem(
                                 text = { Text("Pilih Gambar") },
                                 leadingIcon = { Icon(Icons.Rounded.Image, null) },
-                                onClick = { openPlus = false; runCatching { filePicker.launch("image/*") } }
+                                onClick = { openPlus = false; runCatching { filePicker.launch(arrayOf("image/*")) } }
                             )
                             DropdownMenuItem(
                                 text = { Text("Pilih Berkas / ZIP / APK") },
                                 leadingIcon = { Icon(Icons.Rounded.AttachFile, null) },
-                                onClick = { openPlus = false; runCatching { filePicker.launch("*/*") } }
+                                onClick = { openPlus = false; runCatching { filePicker.launch(arrayOf("*/*")) } }
                             )
                             DropdownMenuItem(
                                 text = { Text("Pilih Folder Proyek (SAF)") },

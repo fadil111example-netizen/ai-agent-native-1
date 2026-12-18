@@ -192,7 +192,7 @@ object WebTools {
             val cells = mutableListOf<String>()
             val cellPattern = Pattern.compile("(?is)<t[hd]\\b[^>]*>(.*?)</t[hd]>")
             val cm = cellPattern.matcher(m.groupValues[1])
-            while (cm.find()) cells += cleanInline(cm.groupValues[1]).replace("|", "\\|")
+            while (cm.find()) cells += cleanInline(cm.group(1) ?: "").replace("|", "\\|")
             if (cells.isEmpty()) "" else "\n| " + cells.joinToString(" | ") + " |\n"
         }
         // Daftar.
