@@ -188,7 +188,7 @@ class NativeReaEngine(private val prefs: PrefsStore, private val cacheDir: File?
         }
         sb.append("\n## Temuan string/kunci (${o.findings.size})\n")
         o.findings.forEach { sb.append("- [${it.category}] ${it.value}\n") }
-        return if (sb.length > maxChars) sb.take(maxChars) + "\n… terpotong" else sb.toString()
+        return if (sb.length > maxChars) sb.toString().take(maxChars) + "\n… terpotong" else sb.toString()
     }
 
     // -----------------------------------------------------------------------
