@@ -27,7 +27,7 @@ data class CertInfo(
 
 /**
  * Verifikasi tanda tangan APK v1 (JAR signing) native Java.
- * Membaca META-INF/*.RSA|DSA|EC, memeriksa apakah digest SHA1/SHA-256 cocok,
+ * Membaca folder META-INF (file RSA, DSA, atau EC), memeriksa apakah digest SHA1/SHA-256 cocok,
  * lalu mengekstrak detail sertifikat X.509.
  */
 object ApkSignatureVerifier {
