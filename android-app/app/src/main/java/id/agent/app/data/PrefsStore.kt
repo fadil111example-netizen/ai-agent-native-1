@@ -116,7 +116,7 @@ class PrefsStore(ctx: Context) {
         return withId
     }
 
-    /** Menyimpan daftar tool hasil discovery per server: { serverId: [McpToolInfo...] }. */
+    /** Menyimpan daftar tool hasil discovery per server: (serverId diikuti daftar McpToolInfo). */
     fun saveMcpTools(serverId: String, tools: List<McpToolInfo>) {
         val all = JSONObject(prefs.getString(KEY_MCP_TOOLS, "{}") ?: "{}")
         val arr = JSONArray()
