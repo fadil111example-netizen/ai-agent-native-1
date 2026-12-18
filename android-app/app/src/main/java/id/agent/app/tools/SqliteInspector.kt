@@ -91,7 +91,7 @@ object SqliteInspector {
             sb.append("\n")
             if (sb.length > maxChar) break
         }
-        return if (sb.length > maxChar) sb.take(maxChar) + "\n… terpotong" else sb.toString()
+        return if (sb.length > maxChar) sb.toString().take(maxChar) + "\n… terpotong" else sb.toString()
     }
 
     /** Mencari file SQLite di dalam arsip APK/ZIP dan mengembalikan daftar nama entri. */
