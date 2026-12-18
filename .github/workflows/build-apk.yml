@@ -17,7 +17,7 @@ jobs:
         run: |
           test -n "$KS" || { echo "Secret KEYSTORE_BASE64 belum diisi"; exit 1; }
           echo "$KS" | base64 -d > "$RUNNER_TEMP/agent.jks"
-      - run: gradle -p android-app assembleRelease --stacktrace
+      - run: gradle -p android-app assembleRelease --no-daemon --stacktrace
         env:
           KEYSTORE_FILE: ${{ runner.temp }}/agent.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
