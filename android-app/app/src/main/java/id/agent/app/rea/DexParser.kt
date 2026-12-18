@@ -14,7 +14,7 @@ data class DexClass(
     val methods: List<String>,
     val fields: List<String>
 ) {
-    val javaName: String get() = descriptorToJava(descriptor)
+    val javaName: String get() = DexParser.descriptorToJava(descriptor)
     val packageName: String get() = javaName.substringBeforeLast('.', "")
 }
 
