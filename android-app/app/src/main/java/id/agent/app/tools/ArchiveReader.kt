@@ -117,20 +117,21 @@ object ArchiveReader {
                     if (!target.path.startsWith(canonicalDest.path + File.separator) && target != canonicalDest) { skipped++; continue }
                     target.parentFile?.mkdirs()
                     val limit = minOf(entry.size.takeIf { it > 0 } ?: maxSingleEntryBytes, maxSingleEntryBytes)
-                    zip.getInputStream(entry).use { input ->
-                        var written = 0L
+                    val written = zip.getInputStream(entry).use { input ->
+                        var w = 0L
                         FileOutputStream(target).use { out ->
                             val buf = ByteArray(32 * 1024)
                             while (true) {
                                 val n = input.read(buf); if (n < 0) break
-                                written += n
-                                if (written > limit) break
+                                w += n
+                                if (w > limit) break
                                 out.write(buf, 0, n)
                             }
                         }
-                        if (written > limit) { target.delete(); skipped++; continue }
-                        bytes += written
+                        w
                     }
+                    if (written > limit) { target.delete(); skipped++; continue }
+                    bytes += written
                     files++
                     if (files % 40 == 0) onProgress("Mengekstrak… $files file")
                 }
