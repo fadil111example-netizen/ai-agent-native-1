@@ -17,11 +17,27 @@ jobs:
         run: |
           test -n "$KS" || { echo "Secret KEYSTORE_BASE64 belum diisi"; exit 1; }
           echo "$KS" | base64 -d > "$RUNNER_TEMP/agent.jks"
-      - run: gradle -p android-app assembleRelease --no-daemon --stacktrace
+      - name: Build APK
+        run: |
+          set -o pipefail
+          gradle -p android-app assembleRelease --no-daemon --console=plain 2>&1 | tee build.log
         env:
           KEYSTORE_FILE: ${{ runner.temp }}/agent.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      - name: Ringkasan error (hanya jika gagal)
+        if: failure()
+        run: |
+          {
+            echo '## Ringkasan error build'
+            echo '```'
+            grep -E '^e: |^w: .*error|FAILED|What went wrong|Execution failed|> .*(error|Error|Cannot|Could not|No such)' build.log | sed 's#file:///home/runner/work/[^/]*/[^/]*/android-app/app/src/main/java/##' | head -80
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Simpan log lengkap
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: build-log, path: build.log }
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: android-app/app/build/outputs/apk/release/*.apk }
       - run: gh release create "v${{ github.run_number }}" android-app/app/build/outputs/apk/release/*.apk --generate-notes
